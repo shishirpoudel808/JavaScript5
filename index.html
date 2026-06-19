@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Developer Portfolio - HTML + CSS + JavaScript</title>
+  <style>
+    :root{
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --accent:#2563eb;
+      --accent-dark:#1d4ed8;
+      --radius:12px;
+      --shadow:0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.6;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark{
+      --bg:#0f172a;
+      --card:#1e293b;
+      --text:#f1f5f9;
+      --muted:#cbd5e1;
+      --accent:#60a5fa;
+      --accent-dark:#3b82f6;
+      --shadow:0 8px 24px rgba(0,0,0,0.35);
+    }
+
+    header{
+      text-align:center;
+      background:linear-gradient(135deg,#2563eb,#1e40af);
+      color:white;
+      padding:2rem 1rem;
+      position:relative;
+    }
+
+    .theme-btn{
+      position:absolute;
+      right:1rem;
+      top:1rem;
+      border:none;
+      border-radius:8px;
+      padding:0.45rem 0.7rem;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    nav{background:#0f172a;padding:0.8rem}
+    nav ul{display:flex;justify-content:center;gap:1.5rem;list-style:none;flex-wrap:wrap}
+    nav a{color:#f1f5f9;text-decoration:none;font-weight:bold}
+    nav a:hover{color:#93c5fd}
+
+    main{
+      max-width:900px;
+      margin:2rem auto;
+      padding:0 1rem;
+      display:grid;
+      gap:1.2rem;
+    }
+
+    section{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:1.2rem;
+    }
+
+    h2{margin-bottom:0.7rem;color:inherit}
+    #skills ul{padding-left:1.2rem}
+
+    form{display:grid;gap:0.7rem;max-width:450px}
+    label{font-weight:bold}
+    input{
+      padding:0.65rem;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+    }
+
+    input:focus{
+      outline:3px solid #bfdbfe;
+      border-color:var(--accent);
+    }
+
+    button{
+      width:fit-content;
+      padding:0.6rem 1rem;
+      border:none;
+      border-radius:8px;
+      background:var(--accent);
+      color:white;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{background:var(--accent-dark)}
+
+    .message{
+      margin-top:0.7rem;
+      font-weight:bold;
+      color:#16a34a;
+    }
+
+    .error{
+      color:#dc2626;
+    }
+
+    footer{
+      text-align:center;
+      padding:1rem;
+      margin-top:2rem;
+      color:var(--muted);
+      font-size:0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Shishir Poudel</h1>
+    <p>Aspiring Full Stack Developer</p>
+    <button id="themeToggle" class="theme-btn" type="button">Toggle Theme</button>
+  </header>
+
+  <nav>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I am a computing student developing skills in HTML, CSS, Bootstrap and JavaScript.</p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul id="skillsList">
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>Bootstrap</li>
+        <li>JavaScript</li>
+      </ul>
+      <button id="addSkillBtn" type="button">Add React Skill</button>
+    </section>
+
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form id="contactForm">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" />
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" />
+
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="formMessage" class="message"></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Student Developer Portfolio</p>
+  </footer>
+
+ 
+ <script>
+  // FORM VALIDATION
+  const form = document.getElementById("contactForm");
+  const msg = document.getElementById("formMessage");
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if (!name || !email) {
+      msg.textContent = "Please enter both name and email.";
+      msg.className = "error";
+    } else {
+      msg.textContent = "Thank you " + name + ", your message is received!";
+      msg.className = "";
+      form.reset();
+    }
+  });
+
+
+  // ADD SKILL BUTTON
+  const btn = document.getElementById("addSkillBtn");
+  const list = document.getElementById("skillsList");
+  let added = false;
+
+  btn.onclick = function () {
+    if (added) return;
+
+    let li = document.createElement("li");
+    li.textContent = "React (added with JavaScript)";
+    list.appendChild(li);
+
+    btn.textContent = "React Skill Added";
+    btn.disabled = true;
+
+    added = true;
+  };
+
+
+  // DARK MODE TOGGLE
+  document.getElementById("themeToggle").onclick = function () {
+    document.body.classList.toggle("dark");
+  };
+</script>
+</body>
+</html>
